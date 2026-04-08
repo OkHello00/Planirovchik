@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Планировщик поездки</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 50px;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 450px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1976D2;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Планировщик поездки</h2>
+    
+    <label for="distance">Расстояние поездки (км):</label>
+    <input type="number" id="distance" placeholder="Введите расстояние">
+
+    <label for="consumption">Расход бензина (л на 100 км):</label>
+    <input type="number" id="consumption" placeholder="Введите расход">
+
+    <label for="fuel">Бензин в баке (л):</label>
+    <input type="number" id="fuel" placeholder="Введите литры в баке">
+
+    <button onclick="calculateTrip()">Рассчитать</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculateTrip() {
+    let distance = parseFloat(document.getElementById("distance").value);
+    let consumption = parseFloat(document.getElementById("consumption").value);
+    let fuelInTank = parseFloat(document.getElementById("fuel").value);
+
+    if (isNaN(distance) || isNaN(consumption) || isNaN(fuelInTank)) {
+        document.getElementById("result").innerText = "Пожалуйста, введите корректные числа!";
+        return;
+    }
+
+    // Сколько бензина нужно
+    let neededFuel = distance * (consumption / 100);
+    let fuelMessage = "";
+
+    if (fuelInTank >= neededFuel) {
+        fuelMessage = "Бензина хватит для поездки.";
+    } else {
+        let fuelShort = neededFuel - fuelInTank;
+        fuelMessage = `Бензина не хватает. Необходимо еще ${fuelShort.toFixed(2)} л.`;
+    }
+
+    // Расчет времени в пути
+    let averageSpeed = 90; // км/ч
+    let hours = Math.floor(distance / averageSpeed);
+    let minutes = Math.round((distance % averageSpeed) / averageSpeed * 60);
+
+    let timeMessage = `Время в пути: ${hours} часов и ${minutes} минут.`;
+
+    document.getElementById("result").innerText = fuelMessage + "\n" + timeMessage;
+}
+</script>
+
+</body>
+</html>
